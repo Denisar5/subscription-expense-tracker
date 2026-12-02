@@ -8,5 +8,5 @@ import java.util.UUID;
 
 public interface CategoryRepository extends JpaRepository<Category, UUID> {
     List<Category> findByUserId(UUID userId);
-    boolean existsByUserIdAndName(UUID userId, String name);
+    boolean existsByUserIdAndNameIgnoreCase(UUID userId, String name);
 }

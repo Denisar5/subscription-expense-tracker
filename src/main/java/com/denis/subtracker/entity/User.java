@@ -2,10 +2,7 @@ package com.denis.subtracker.entity;
 
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -14,17 +11,23 @@ import java.util.UUID;
 @Table(name = "users")
 @Getter
 @Setter
-@AllArgsConstructor
-@NoArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
+    @Setter(AccessLevel.NONE)
     private UUID id;
     @Column(nullable = false, unique = true)
     private String email;
     @Column(name = "password_hash",nullable = false)
     private String passwordHash;
     @Column(name = "created_at",nullable = false, updatable = false)
+    @Setter(AccessLevel.NONE)
     private Instant createdAt;
+
+    public User(String email, String passwordHash) {
+        this.email = email;
+        this.passwordHash = passwordHash;
+    }
 }
