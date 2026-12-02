@@ -15,6 +15,6 @@ public record SubscriptionResponse(
         String name,
         BigDecimal amount,
         BillingCycle billingCycle,
-        LocalDate nextBillingCycle,
+        LocalDate nextBillingDate,
         SubscriptionStatus status
 ) {}

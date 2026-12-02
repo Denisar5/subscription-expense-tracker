@@ -2,10 +2,7 @@ package com.denis.subtracker.entity;
 
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -16,8 +13,7 @@ import java.util.UUID;
 @Table(name = "subscriptions")
 @Getter
 @Setter
-@AllArgsConstructor
-@NoArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Subscription {
 
     @Id
@@ -41,5 +37,14 @@ public class Subscription {
     @Enumerated(EnumType.STRING)
     @Column(name = "status", length = 20,  nullable = false)
     private SubscriptionStatus status;
+
+    public Subscription(User user, Category category, String name, BigDecimal amount, BillingCycle billingCycle,  LocalDate nextBillingDate) {
+        this.user = user;
+        this.category = category;
+        this.name = name;
+        this.amount = amount;
+        this.billingCycle = billingCycle;
+        this.nextBillingDate = nextBillingDate;
+    }
 
 }
