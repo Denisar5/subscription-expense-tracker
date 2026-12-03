@@ -2,10 +2,7 @@ package com.denis.subtracker.entity;
 
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -15,8 +12,7 @@ import java.util.UUID;
 @Table(name = "transactions")
 @Getter
 @Setter
-@AllArgsConstructor
-@NoArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Transaction {
 
     @Id
@@ -35,4 +31,12 @@ public class Transaction {
     private BigDecimal amount;
     @Column(name = "billed_at", nullable = false)
     private Instant billedAt;
+
+    public Transaction(User user, Subscription subscription, Category category, BigDecimal amount, Instant billedAt) {
+        this.user = user;
+        this.subscription = subscription;
+        this.category = category;
+        this.amount = amount;
+        this.billedAt = billedAt;
+    }
 }
