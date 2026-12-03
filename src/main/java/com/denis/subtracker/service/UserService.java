@@ -38,6 +38,14 @@ public class UserService {
         return toResponse(user);
     }
 
+    @Transactional
+    public void deleteUserById(UUID id) {
+        if(!userRepository.existsById(id)){
+            throw new ResourceNotFoundException("User not found " + id);
+        }
+        userRepository.deleteById(id);
+    }
+
     private UserResponse toResponse(User user) {
         return new UserResponse(
                 user.getId(),
