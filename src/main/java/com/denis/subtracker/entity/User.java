@@ -3,6 +3,7 @@ package com.denis.subtracker.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -25,6 +26,11 @@ public class User {
     @Column(name = "created_at",nullable = false, updatable = false)
     @Setter(AccessLevel.NONE)
     private Instant createdAt;
+
+    @PrePersist
+    protected void onCreate() {
+        this.createdAt = Instant.now();
+    }
 
     public User(String email, String passwordHash) {
         this.email = email;

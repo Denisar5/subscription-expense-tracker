@@ -45,6 +45,7 @@ public class Subscription {
         this.amount = amount;
         this.billingCycle = billingCycle;
         this.nextBillingDate = nextBillingDate;
+        this.status = SubscriptionStatus.ACTIVE;
     }
 
 }

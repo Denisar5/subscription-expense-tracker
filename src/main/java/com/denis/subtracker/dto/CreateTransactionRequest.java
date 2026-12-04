@@ -13,7 +13,7 @@ public record CreateTransactionRequest(
         @NotNull(message = "User ID is required")
         UUID userId,
         UUID subscriptionId,
-        UUID categoryID,
+        UUID categoryId,
         @NotNull(message = "Amount is required")
         @PositiveOrZero(message = "Amount must be positive")
         @Digits(integer = 12, fraction = 2)

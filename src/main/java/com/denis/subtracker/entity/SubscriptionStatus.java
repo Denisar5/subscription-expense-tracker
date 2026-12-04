@@ -4,5 +4,5 @@ public enum SubscriptionStatus {
 
     ACTIVE,
     PAUSED,
-    CANCELED
+    CANCELLED
 }

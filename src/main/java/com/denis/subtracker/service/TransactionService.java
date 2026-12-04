@@ -47,8 +47,8 @@ public class TransactionService {
 
         }
         Category category = null;
-        if(request.categoryID() != null) {
-            category = categoryRepository.findById(request.categoryID()).orElseThrow(() -> new ResourceNotFoundException("Category not found"));
+        if(request.categoryId() != null) {
+            category = categoryRepository.findById(request.categoryId()).orElseThrow(() -> new ResourceNotFoundException("Category not found"));
             if(!category.getUser().getId().equals(user.getId())){
                 throw new ResourceNotFoundException("User does not belong to the category");
             }
