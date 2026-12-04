@@ -74,6 +74,12 @@ public class SubscriptionService {
         return toResponse(subscription);
     }
 
+
+    public SubscriptionResponse getSubscriptionById(UUID id){
+        Subscription subscription = subscriptionRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Subscription not found: " + id));
+        return toResponse(subscription);
+    }
+
     @Transactional
     public void deleteSubscription(UUID id) {
         if(!subscriptionRepository.existsById(id)) {
