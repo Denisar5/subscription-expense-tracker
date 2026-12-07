@@ -6,6 +6,7 @@ import com.denis.subtracker.entity.User;
 import com.denis.subtracker.exception.DuplicateResourceException;
 import com.denis.subtracker.exception.ResourceNotFoundException;
 import com.denis.subtracker.repository.UserRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,9 +17,11 @@ import java.util.UUID;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
     @Transactional
     public UserResponse createUser(CreateUserRequest  createUserRequest) {
@@ -26,7 +29,8 @@ public class UserService {
         if(userRepository.existsByEmail(createUserRequest.email())){
             throw new DuplicateResourceException("Email already exists");
         }
-        User user = new User(normalizedEmail, createUserRequest.password());
+
+        User user = new User(normalizedEmail, passwordEncoder.encode(createUserRequest.password()));
         User savedUser = userRepository.save(user);
 
         return toResponse(savedUser);
