@@ -18,7 +18,7 @@ public class JwtService {
 
     private final long expiration;
 
-    public JwtService(@Value("${jwt.expiration}")String secret, @Value("${jwt.expiration}")long expiration) {
+    public JwtService(@Value("${jwt.secret}")String secret, @Value("${jwt.expiration}")long expiration) {
         this.secret = secret;
         this.expiration = expiration;
     }
